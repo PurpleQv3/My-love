@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Ciebie ❤️ 6 Miesięcy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ETAP 1: MINI GRA --- */
+        .progress {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            min-height: 60px;
+            padding: 0 15px;
+        }
+
+        .choices-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .choice-box {
+            width: 220px;
+            height: 220px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            user-select: none;
+        }
+
+        .choice-box:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .choice-box:active {
+            transform: scale(0.97);
+        }
+
+        /* Lekko fioletowy dla Samy */
+        .samy-box {
+            background-color: #dcd0ff;
+            color: #4a3b75;
+            border: 2px solid #c5b3fa;
+        }
+
+        /* Lekko morski dla Gibi */
+        .gibi-box {
+            background-color: #bcece0;
+            color: #245c4f;
+            border: 2px solid #9ce0cf;
+        }
+
+        /* --- ETAP 2: WPISANIE DATY --- */
+        .date-box {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .date-box h2 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .date-box p {
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"] {
+            padding: 14px 20px;
+            font-size: 1.3rem;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+            width: 220px;
+            letter-spacing: 2px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #b39ddb;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #b39ddb, #80cbc4);
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .error-msg {
+            color: #e57373;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            height: 20px;
+        }
+
+        /* --- ETAP 3: FILMIK --- */
+        video {
+            width: 100%;
+            max-width: 720px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            background: #000;
+        }
+
+        /* --- ETAP 4: POLAROIDY I TEKST --- */
+        #screen-memories {
+            position: relative;
+            min-height: 90vh;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .center-message {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 35px 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 480px;
+            z-index: 10;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .polaroids-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            width: 180px;
+            transition: transform 0.3s ease, z-index 0s;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.15) rotate(0deg) !important;
+            z-index: 20;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.05) sepia(0.1);
+        }
+
+        .polaroid span {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: #444;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* Układ na większych ekranach - zdjęcia dookoła tekstu */
+        @media (min-width: 950px) {
+            .polaroids-wrapper {
+                position: absolute;
+                top: 0; left: 0; right: 0; bottom: 0;
+                margin-top: 0;
+                pointer-events: none;
+            }
+            .polaroid {
+                position: absolute;
+                pointer-events: auto;
+            }
+            .p1 { top: 5%; left: 5%; transform: rotate(-8deg); }
+            .p2 { top: 5%; right: 6%; transform: rotate(7deg); }
+            .p3 { bottom: 8%; left: 7%; transform: rotate(6deg); }
+            .p4 { bottom: 10%; right: 8%; transform: rotate(-6deg); }
+            .p5 { top: 42%; left: 2%; transform: rotate(-4deg); }
+            .p6 { top: 40%; right: 2%; transform: rotate(5deg); }
+        }
+
+        .next-btn-corner {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 12px 26px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 50;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .next-btn-corner:hover {
+            transform: scale(1.05);
+            background: #555;
+        }
+
+        /* --- ETAP 5: FINAŁOWE DUŻE ZDJĘCIE --- */
+        .final-photo-container img {
+            max-width: 90vw;
+            max-height: 82vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border: 8px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EKRAN 1: MINI GRA -->
+    <div id="screen-quiz" class="screen active">
+        <div class="progress" id="progress-text">Pytanie 1 z 5</div>
+        <div class="question-text" id="question-display">Ładowanie...</div>
+        <div class="choices-container">
+            <div class="choice-box samy-box" onclick="nextQuestion()">Samy</div>
+            <div class="choice-box gibi-box" onclick="nextQuestion()">Gibi</div>
+        </div>
+    </div>
+
+    <!-- EKRAN 2: DATA -->
+    <div id="screen-date" class="screen">
+        <div class="date-box">
+            <h2>Wpisz naszą wyjątkową datę</h2>
+            <p>Format: DD.MM.RRRR</p>
+            <input type="text" id="date-input" placeholder="00.00.0000" maxlength="10">
+            <br>
+            <button class="btn" onclick="checkDate()">Odblokuj</button>
+            <div class="error-msg" id="date-error"></div>
+        </div>
+    </div>
+
+    <!-- EKRAN 3: FILMIK -->
+    <div id="screen-video" class="screen">
+        <video id="love-video" controls playsinline>
+            <source id="video-source" src="" type="video/mp4">
+            Twoja przeglądarka nie obsługuje wideo.
+        </video>
+    </div>
+
+    <!-- EKRAN 4: WSPOMNIENIA (POLAROIDY + TEKST) -->
+    <div id="screen-memories" class="screen">
+        <div class="center-message" id="love-letter"></div>
+        <div class="polaroids-wrapper" id="polaroids-container"></div>
+        <button class="next-btn-corner" onclick="showFinalScreen()">Dalej →</button>
+    </div>
+
+    <!-- EKRAN 5: FINAŁOWE ZDJĘCIE -->
+    <div id="screen-final" class="screen">
+        <div class="final-photo-container">
+            <img id="final-img" src="" alt="Nasze zdjęcie">
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // KONFIGURACJA - TUTAJ WPISZ SWOJE PYTANIA, TEKSTY I LINKI
+        // =====================================================================
+
+        // 1. PYTANIA DO MINI GRY (5 pytań)
+        const questions = [
+            "Kto pierwszy napisał?",                 // <--- TUTAJ WPISZ PYTANIE 1
+            "Kto jest większym śpiochem?",          // <--- TUTAJ WPISZ PYTANIE 2
+            "Kto częściej wybiera co jemy?",        // <--- TUTAJ WPISZ PYTANIE 3
+            "Kto szybciej się obraża?",             // <--- TUTAJ WPISZ PYTANIE 4
+            "Kto bardziej kocha?"                   // <--- TUTAJ WPISZ PYTANIE 5
+        ];
+
+        // 2. POPRAWNA DATA DO WPISANIA
+        const correctDate = "06.06.2026";           // <--- DATA (już ustawiona na 06.06.2026)
+
+        // 3. LINK DO FILMIKU (np. nazwa pliku "filmik.mp4" wrzuconego na GitHub lub bezpośredni link .mp4)
+        const videoUrl = "filmik.mp4";              // <--- TUTAJ WPISZ LINK LUB NAZWĘ PLIKU WIDEO
+
+        // 4. TEKST NA ŚRODKU PO ZAKOŃCZENIU FILMIKU (możesz użyć <br> dla nowej linii)
+        const centerMessageText = `
+            <strong>Wszystkiego najlepszego z okazji 6 miesięcy! ❤️</strong><br><br>
+            Te pół roku z Tobą to najlepszy czas w moim życiu. 
+            Dziękuję za każdy wspólny dzień, śmiech i wszystkie małe chwile, 
+            które razem tworzymy. Kocham Cię!
+        `;                                          // <--- TUTAJ WPISZ SWÓJ TEKST
+
+        // 5. MAŁE ZDJĘCIA W STYLU POLAROID (6 zdjęć dookoła tekstu + krótkie podpisy)
+        const polaroidPhotos = [
+            { url: "foto1.jpg", caption: "Nasz początek" },     // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 1
+            { url: "foto2.jpg", caption: "Pierwsza randka" },   // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 2
+            { url: "foto3.jpg", caption: "Wspólny wyjazd" },    // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 3
+            { url: "foto4.jpg", caption: "Ulubiony dzień" },    // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 4
+            { url: "foto5.jpg", caption: "Razem najlepiej" },   // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 5
+            { url: "foto6.jpg", caption: "6 miesięcy ❤️" }      // <--- TUTAJ WPISZ LINK DO ZDJĘCIA 6
+        ];
+
+        // 6. DUŻE FINAŁOWE ZDJĘCIE PO KLIKNIĘCIU "DALEJ"
+        const finalLargePhotoUrl = "duze_zdjecie.jpg";          // <--- TUTAJ WPISZ LINK DO DUŻEGO ZDJĘCIA
+
+        // =====================================================================
+        // LOGIKA STRONY (NIE MUSISZ TU NIC ZMIENIAĆ)
+        // =====================================================================
+
+        let currentQuestion = 0;
+
+        // Inicjalizacja pierwszego pytania i mediów
+        document.getElementById("question-display").innerText = questions[0];
+        document.getElementById("video-source").src = videoUrl;
+        document.getElementById("love-video").load();
+        document.getElementById("love-letter").innerHTML = centerMessageText;
+        document.getElementById("final-img").src = finalLargePhotoUrl;
+
+        // Generowanie polaroidów
+        const polaroidsContainer = document.getElementById("polaroids-container");
+        polaroidPhotos.forEach((photo, index) => {
+            const div = document.createElement("div");
+            div.className = `polaroid p${index + 1}`;
+            div.innerHTML = `<img src="${photo.url}" alt="Wspomnienie"><span>${photo.caption}</span>`;
+            polaroidsContainer.appendChild(div);
+        });
+
+        function switchScreen(hideId, showId) {
+            document.getElementById(hideId).classList.remove("active");
+            document.getElementById(showId).classList.add("active");
+        }
+
+        // Przechodzenie przez pytania
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                document.getElementById("progress-text").innerText = `Pytanie ${currentQuestion + 1} z ${questions.length}`;
+                document.getElementById("question-display").innerText = questions[currentQuestion];
+            } else {
+                switchScreen("screen-quiz", "screen-date");
+            }
+        }
+
+        // Sprawdzanie daty
+        function checkDate() {
+            const input = document.getElementById("date-input").value.trim();
+            const errorMsg = document.getElementById("date-error");
+
+            if (input === correctDate) {
+                errorMsg.innerText = "";
+                switchScreen("screen-date", "screen-video");
+                const video = document.getElementById("love-video");
+                video.play().catch(() => {
+                    // Jeśli przeglądarka zablokuje autoodtwarzanie z dźwiękiem, użytkownik kliknie Play
+                });
+            } else {
+                errorMsg.innerText = "Hmm, spróbuj jeszcze raz! (np. 06.06.2026)";
+            }
+        }
+
+        // Obsługa klawisza Enter przy wpisywaniu daty
+        document.getElementById("date-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") checkDate();
+        });
+
+        // Przejście do wspomnień po zakończeniu filmiku
+        document.getElementById("love-video").addEventListener("ended", function() {
+            switchScreen("screen-video", "screen-memories");
+        });
+
+        // Przejście do ostatniego dużego zdjęcia
+        function showFinalScreen() {
+            switchScreen("screen-memories", "screen-final");
+        }
+    </script>
+</body>
+</html>
