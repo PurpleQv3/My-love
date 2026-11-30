@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6 Miesięcy Razem ❤️ Dla Ciebie</title>
+    <title>6 Months together❤️</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -523,17 +523,17 @@
 
     <!-- EKRAN 1: MINI GRA -->
     <div id="screen-quiz" class="screen active">
-        <div class="badge-pill" id="quiz-counter-badge">✨ Nasze 6 miesięcy • Pytanie 1 z 10</div>
+        <div class="badge-pill" id="quiz-counter-badge">✨ Our six months</div>
         <div class="dots-progress" id="dots-progress"></div>
-        <div class="question-text" id="question-display">Ładowanie...</div>
+        <div class="question-text" id="question-display">Loading...</div>
         <div class="choices-container">
             <div class="choice-box samy-box" onclick="nextQuestion()">
                 <span class="choice-name">Samy</span>
-                <span class="choice-sub">wybierz</span>
+                <span class="choice-sub">Choose</span>
             </div>
             <div class="choice-box gibi-box" onclick="nextQuestion()">
                 <span class="choice-name">Gibi</span>
-                <span class="choice-sub">wybierz</span>
+                <span class="choice-sub">Choose</span>
             </div>
         </div>
     </div>
@@ -541,8 +541,8 @@
     <!-- EKRAN 2: DATA -->
     <div id="screen-date" class="screen">
         <div class="glass-card">
-            <h2>Sekretna data 💕</h2>
-            <p>Wpisz naszą datę, aby otworzyć kolejny rozdział tej niespodzianki.</p>
+            <h2>Guess which it is <3</h2>
+            <p>Type the date..</p>
             <input type="text" id="date-input" placeholder="00.00.0000" maxlength="10" autocomplete="off">
             <br>
             <button class="btn-romantic" onclick="checkDate()">Otwórz niespodziankę</button>
@@ -553,7 +553,7 @@
     <!-- EKRAN 3: FILMIK -->
     <div id="screen-video" class="screen">
         <div class="video-frame">
-            <div class="video-caption">Chwila tylko dla nas...</div>
+            <div class="video-caption">Our moment...</div>
             <video id="love-video" controls playsinline>
                 <source id="video-source" src="" type="video/mp4">
                 Twoja przeglądarka nie obsługuje wideo.
@@ -571,7 +571,7 @@
     <!-- EKRAN 5: FINAŁOWE DUŻE ZDJĘCIE -->
     <div id="screen-final" class="screen">
         <div class="final-photo-container">
-            <img id="final-img" src="" alt="Nasze wspólne zdjęcie">
+            <img id="final-img" src="" alt="Our Cute pic X3">
         </div>
     </div>
 
@@ -582,16 +582,16 @@
 
         // 1. PYTANIA DO MINI GRY (10 pytań)
         const questions = [
-            "Kto pierwszy napisał?",                     // <--- PYTANIE 1
-            "Kto jest większym śpiochem?",              // <--- PYTANIE 2
-            "Kto częściej wybiera co jemy?",            // <--- PYTANIE 3
-            "Kto szybciej się obraża?",                 // <--- PYTANIE 4
-            "Kto ma lepsze poczucie humoru?",            // <--- PYTANIE 5
-            "Kto dłużej szykuje się na wyjście?",       // <--- PYTANIE 6
-            "Kto częściej zaczyna kłótnię o głupoty?",   // <--- PYTANIE 7
-            "Kto jest bardziej czuły?",                 // <--- PYTANIE 8
-            "Kto zawsze ma rację (przynajmniej tak myśli)?", // <--- PYTANIE 9
-            "Kto bardziej kocha?"                       // <--- PYTANIE 10
+            "Who texted first?",                     // <--- PYTANIE 1
+            "Who's the biggest sleepyhead?",              // <--- PYTANIE 2
+            "Who's more picky?",            // <--- PYTANIE 3
+            "Who's more chubby? X3c",                 // <--- PYTANIE 4
+            "Who is more funny?",            // <--- PYTANIE 5
+            "Who is getting ready longer?",       // <--- PYTANIE 6
+            "Who is more romantic?",   // <--- PYTANIE 7
+            "Who's more of a husband material (At least thinks so)?",                 // <--- PYTANIE 8
+            "Who's always right (Or thinks that he is)?", // <--- PYTANIE 9
+            "Who loves more?"                       // <--- PYTANIE 10
         ];
 
         // 2. POPRAWNA DATA DO WPISANIA
@@ -602,23 +602,34 @@
 
         // 4. TEKST NA ŚRODKU PO ZAKOŃCZENIU FILMIKU
         const centerMessageText = `
-            <strong>Szczęśliwych 6 miesięcy, kochanie ❤️</strong>
-            Te pół roku z Tobą sprawiło, że każdy dzień stał się cieplejszy, spokojniejszy i pełen uśmiechu.
-            Dziękuję za Twoją obecność, czułość i wszystkie wspólne chwile, które na zawsze zostaną w moim sercu.
+            <strong>HAPPY 6 MONTHS MY LOVE ❤️</strong>
+            This 6 months were the best time in my entire life... I never felt something so deep.. So serious..
+            So strong.. So infinite and unbreakable. I just wanted to thank you for everything.
+            For all the happy times but just as much for the stressful or bad ones. Just being with you is... something else.
+            I have so much to talk about and not enough space on this page X3
+            I wish you for this special day everything that is good, honey cuz i know you need and want it, hopefully good life with me,
+            Happiness and the most important of al... Health. So that you take care of yourself when i cannot.
+            I will always stand by your side.
+            You're the one on a picture under my helmet...
+            I love you Samy. Thank you...
+            ...
+            FLASH THE BALL
+            X3333333
+            :*
         `;                                          // <--- TUTAJ WPISZ SWÓJ TEKST
 
         // 5. PLIKI ZDJĘĆ DO POLAROIDÓW (1.jpg do 6.jpg w tym samym folderze co index.html)
         const polaroidPhotos = [
-            { file: "1.jpg", caption: "Nasz początek" },
-            { file: "2.jpg", caption: "Pierwsza randka" },
-            { file: "3.jpg", caption: "Wspólny wyjazd" },
-            { file: "4.jpg", caption: "Ulubiony dzień" },
-            { file: "5.jpg", caption: "Razem najlepiej" },
-            { file: "6.jpg", caption: "6 miesięcy ❤️" }
+            { file: "1.jpg", caption: "Our first meet QwQ" },
+            { file: "2.jpg", caption: "First picture together... <3" },
+            { file: "3.jpg", caption: "The two most beautiful animals of eastern europe in love separated by the mountains" },
+            { file: "4.jpg", caption: "That was a cool castle.. wanted to kiss you every second" },
+            { file: "5.jpg", caption: "I love you so much.." },
+            { file: "6.jpg", caption: "6 months quite soon from that picture ❤️" }
         ];
 
         // 6. DUŻE FINAŁOWE ZDJĘCIE PO KLIKNIĘCIU "DALEJ" (w tym samym folderze)
-        const finalLargePhotoFile = "duze.jpg";     // <--- NAZWA DUŻEGO ZDJĘCIA
+        const finalLargePhotoFile = "7.jpg";     // <--- NAZWA DUŻEGO ZDJĘCIA
 
         // =====================================================================
         // LOGIKA STRONY I EFEKTY WIZUALNE
