@@ -545,7 +545,7 @@
             <p>Type the date..</p>
             <input type="text" id="date-input" placeholder="00.00.0000" maxlength="10" autocomplete="off">
             <br>
-            <button class="btn-romantic" onclick="checkDate()">Otwórz niespodziankę</button>
+            <button class="btn-romantic" onclick="checkDate()">Open the suprise</button>
             <div class="error-msg" id="date-error"></div>
         </div>
     </div>
@@ -556,7 +556,7 @@
             <div class="video-caption">Our moment...</div>
             <video id="love-video" controls playsinline>
                 <source id="video-source" src="" type="video/mp4">
-                Twoja przeglądarka nie obsługuje wideo.
+                Chrome doesn't work with that video, sorry.
             </video>
         </div>
     </div>
@@ -565,7 +565,7 @@
     <div id="screen-memories" class="screen">
         <div class="center-message" id="love-letter"></div>
         <div class="polaroids-wrapper" id="polaroids-container"></div>
-        <button class="next-btn-corner" onclick="showFinalScreen()">Dalej →</button>
+        <button class="next-btn-corner" onclick="showFinalScreen()">Next →</button>
     </div>
 
     <!-- EKRAN 5: FINAŁOWE DUŻE ZDJĘCIE -->
@@ -661,7 +661,7 @@
 
         function updateQuizUI() {
             document.getElementById("quiz-counter-badge").innerText =
-                `✨ Nasze 6 miesięcy • Pytanie ${currentQuestion + 1} z ${questions.length}`;
+                `✨ Our six months ${currentQuestion + 1} z ${questions.length}`;
 
             const dots = document.querySelectorAll("#dots-progress .dot");
             dots.forEach((dot, idx) => {
@@ -719,7 +719,7 @@
                 const video = document.getElementById("love-video");
                 video.play().catch(() => {});
             } else {
-                errorMsg.innerText = "To jeszcze nie ta data — spróbuj ponownie 💭";
+                errorMsg.innerText = "Not this date hun 💭";
             }
         }
 
